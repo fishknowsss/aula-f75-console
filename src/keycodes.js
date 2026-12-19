@@ -103,8 +103,8 @@ export const PHYSICAL_KEYS = [
 ];
 
 export const BASIC_KEYCODES = {
-  0x0000: { short: '空键', desc: 'KC_NO · 无输出' },
-  0x0001: { short: '▽', desc: '透明穿透至下层' },
+  0x0000: { short: '空键', desc: '无输出' },
+  0x0001: { short: '▽', desc: '穿透至下层' },
   0x0004: { short: 'A', desc: '字母 A' },
   0x0005: { short: 'B', desc: '字母 B' },
   0x0006: { short: 'C', desc: '字母 C' },
@@ -131,32 +131,32 @@ export const BASIC_KEYCODES = {
   0x001B: { short: 'X', desc: '字母 X' },
   0x001C: { short: 'Y', desc: '字母 Y' },
   0x001D: { short: 'Z', desc: '字母 Z' },
-  0x001E: { short: '1', desc: '数字 1 / !' },
-  0x001F: { short: '2', desc: '数字 2 / @' },
-  0x0020: { short: '3', desc: '数字 3 / #' },
-  0x0021: { short: '4', desc: '数字 4 / $' },
-  0x0022: { short: '5', desc: '数字 5 / %' },
-  0x0023: { short: '6', desc: '数字 6 / ^' },
-  0x0024: { short: '7', desc: '数字 7 / &' },
-  0x0025: { short: '8', desc: '数字 8 / *' },
-  0x0026: { short: '9', desc: '数字 9 / (' },
-  0x0027: { short: '0', desc: '数字 0 / )' },
-  0x0028: { short: 'Enter', desc: '回车确认' },
-  0x0029: { short: 'Esc', desc: '退出键' },
-  0x002A: { short: '⌫', desc: 'Backspace 退格' },
+  0x001E: { short: '1', desc: '1 / !' },
+  0x001F: { short: '2', desc: '2 / @' },
+  0x0020: { short: '3', desc: '3 / #' },
+  0x0021: { short: '4', desc: '4 / $' },
+  0x0022: { short: '5', desc: '5 / %' },
+  0x0023: { short: '6', desc: '6 / ^' },
+  0x0024: { short: '7', desc: '7 / &' },
+  0x0025: { short: '8', desc: '8 / *' },
+  0x0026: { short: '9', desc: '9 / (' },
+  0x0027: { short: '0', desc: '0 / )' },
+  0x0028: { short: 'Enter', desc: '回车' },
+  0x0029: { short: 'Esc', desc: '退出' },
+  0x002A: { short: '⌫', desc: 'Backspace' },
   0x002B: { short: 'Tab', desc: '制表符' },
-  0x002C: { short: 'Space', desc: '空格键' },
-  0x002D: { short: '-', desc: '减号 / 下划线' },
-  0x002E: { short: '=', desc: '等号 / 加号' },
-  0x002F: { short: '[', desc: '左方括号' },
-  0x0030: { short: ']', desc: '右方括号' },
-  0x0031: { short: '\\', desc: '反斜杠' },
-  0x0033: { short: ';', desc: '分号 / 冒号' },
-  0x0034: { short: '\'', desc: '引号' },
-  0x0035: { short: '`', desc: '反引号 / 波浪号' },
-  0x0036: { short: ',', desc: '逗号' },
-  0x0037: { short: '.', desc: '句号' },
-  0x0038: { short: '/', desc: '斜杠' },
+  0x002C: { short: 'Space', desc: '空格' },
+  0x002D: { short: '-', desc: '- / _' },
+  0x002E: { short: '=', desc: '= / +' },
+  0x002F: { short: '[', desc: '[ / {' },
+  0x0030: { short: ']', desc: '] / }' },
+  0x0031: { short: '\\', desc: '\\ / |' },
+  0x0033: { short: ';', desc: '; / :' },
+  0x0034: { short: '\'', desc: '\' / "' },
+  0x0035: { short: '`', desc: '` / ~' },
+  0x0036: { short: ',', desc: ', / <' },
+  0x0037: { short: '.', desc: '. / >' },
+  0x0038: { short: '/', desc: '/ / ?' },
   0x0039: { short: 'Caps', desc: '大小写锁定' },
   0x003A: { short: 'F1', desc: '标准 F1' },
   0x003B: { short: 'F2', desc: '标准 F2' },
@@ -170,41 +170,41 @@ export const BASIC_KEYCODES = {
   0x0043: { short: 'F10', desc: '标准 F10' },
   0x0044: { short: 'F11', desc: '标准 F11' },
   0x0045: { short: 'F12', desc: '标准 F12' },
-  0x0046: { short: 'PrtSc', desc: '截屏 Print Screen' },
+  0x0046: { short: 'PrtSc', desc: 'Print Screen' },
   0x0047: { short: 'ScrLk', desc: 'Scroll Lock' },
   0x0048: { short: 'Pause', desc: 'Pause' },
   0x0049: { short: 'Ins', desc: 'Insert' },
-  0x004A: { short: 'Home', desc: '行首 Home' },
-  0x004B: { short: 'PgUp', desc: '向上翻页' },
-  0x004C: { short: 'Del', desc: '向前删除 ⌦' },
-  0x004D: { short: 'End', desc: '行尾 End' },
-  0x004E: { short: 'PgDn', desc: '向下翻页' },
-  0x004F: { short: '→', desc: '右方向键' },
-  0x0050: { short: '←', desc: '左方向键' },
-  0x0051: { short: '↓', desc: '下方向键' },
-  0x0052: { short: '↑', desc: '上方向键' },
-  0x0068: { short: 'F13', desc: '扩展 F13' },
-  0x0069: { short: 'F14', desc: '扩展 F14' },
-  0x006A: { short: 'F15', desc: '扩展 F15' },
-  0x006B: { short: 'F16', desc: '扩展 F16' },
-  0x006C: { short: 'F17', desc: '扩展 F17' },
-  0x006D: { short: 'F18', desc: 'F18（可映射地球仪）' },
-  0x006E: { short: 'F19', desc: '扩展 F19' },
+  0x004A: { short: 'Home', desc: '行首' },
+  0x004B: { short: 'PgUp', desc: '上翻页' },
+  0x004C: { short: 'Del', desc: '向前删除' },
+  0x004D: { short: 'End', desc: '行尾' },
+  0x004E: { short: 'PgDn', desc: '下翻页' },
+  0x004F: { short: '→', desc: '右方向' },
+  0x0050: { short: '←', desc: '左方向' },
+  0x0051: { short: '↓', desc: '下方向' },
+  0x0052: { short: '↑', desc: '上方向' },
+  0x0068: { short: 'F13', desc: '功能 F13' },
+  0x0069: { short: 'F14', desc: '功能 F14' },
+  0x006A: { short: 'F15', desc: '功能 F15' },
+  0x006B: { short: 'F16', desc: '功能 F16' },
+  0x006C: { short: 'F17', desc: '功能 F17' },
+  0x006D: { short: 'F18', desc: '功能 F18' },
+  0x006E: { short: 'F19', desc: '功能 F19' },
 
   // Consumer / Media
   0x00A8: { short: '静音', desc: '音量静音' },
-  0x00A9: { short: 'Vol+', desc: '调高音量' },
-  0x00AA: { short: 'Vol-', desc: '调低音量' },
-  0x00AB: { short: '下曲', desc: '切换下一曲' },
-  0x00AC: { short: '上曲', desc: '切换上一曲' },
+  0x00A9: { short: 'Vol+', desc: '音量加' },
+  0x00AA: { short: 'Vol-', desc: '音量减' },
+  0x00AB: { short: '下曲', desc: '下一曲' },
+  0x00AC: { short: '上曲', desc: '上一曲' },
   0x00AE: { short: '播放', desc: '播放 / 暂停' },
-  0x00B4: { short: '聚焦', desc: 'Spotlight 搜索' },
+  0x00B4: { short: '聚焦', desc: 'Spotlight' },
   0x00BD: { short: '亮+', desc: '屏幕亮度加' },
   0x00BE: { short: '亮-', desc: '屏幕亮度减' },
-  0x00C1: { short: '调度', desc: '原生调度中心 0x029F' },
-  0x00C2: { short: '地球仪', desc: '原生地球仪 0x029D' },
+  0x00C1: { short: '调度', desc: 'Mission Control' },
+  0x00C2: { short: '地球仪', desc: 'Apple Globe' },
 
-  // Modifiers (Mac friendly labels)
+  // Modifiers
   0x00E0: { short: '⌃ Ctrl', desc: '左 Control' },
   0x00E1: { short: '⇧ Shift', desc: '左 Shift' },
   0x00E2: { short: '⌥ Opt', desc: '左 Option / Alt' },
@@ -215,85 +215,79 @@ export const BASIC_KEYCODES = {
   0x00E7: { short: '右⌘', desc: '右 Command / Win' },
 
   // Common Mac combos
-  0x0152: { short: '⌃↑调度', desc: '⌃ + ↑（备用调度中心快捷键）' },
-  0x012C: { short: '输入法', desc: '⌃ + Space（备用切换输入法）' },
-  0x082C: { short: '⌘聚焦', desc: '⌘ + Space（Spotlight）' },
-  0x092C: { short: '表情', desc: '⌃⌘ + Space（Emoji 面板）' },
+  0x0152: { short: '⌃↑', desc: '调度中心快捷键' },
+  0x012C: { short: '⌃Space', desc: '切换输入法' },
+  0x082C: { short: '⌘Space', desc: 'Spotlight 快捷键' },
+  0x092C: { short: '⌃⌘Space', desc: '表情面板' },
 
   // Layer tap & dual-OS default layer switch
-  0x41C2: { short: 'Fn', desc: '轻按原生 Apple 地球仪(0x029D) · 长按切层 1（纯板载）' },
-  0x416D: { short: 'Fn·F18', desc: '轻按 F18 · 长按切层 1' },
-  0x5221: { short: 'Fn(层1)', desc: '按住切入层 1 (Mac Fn)' },
-  0x5222: { short: 'MO(层2)', desc: '按住切入层 2' },
-  0x5223: { short: 'Fn(层3)', desc: '按住切入层 3 (Win Fn)' },
-  0x5240: { short: '切Mac', desc: 'DF(0) · 切回 MacBook Pro 默认层' },
-  0x5242: { short: '切Win', desc: 'DF(2) · 切到 Windows 默认层' },
-  0x5700: { short: 'TD0', desc: 'Tap Dance 0（默认纯板载 Fn）' },
+  0x41C2: { short: 'Fn', desc: '轻按地球仪 / 长按 L1' },
+  0x416D: { short: 'Fn·F18', desc: '轻按 F18 / 长按 L1' },
+  0x5221: { short: 'MO(L1)', desc: '按住切 Mac Fn' },
+  0x5222: { short: 'MO(L2)', desc: '按住切层 2' },
+  0x5223: { short: 'MO(L3)', desc: '按住切 Win Fn' },
+  0x5240: { short: '切Mac', desc: 'DF(0) Mac 层' },
+  0x5242: { short: '切Win', desc: 'DF(2) Win 层' },
+  0x5700: { short: 'TD0', desc: 'Tap Dance 0' },
   0x5701: { short: 'TD1', desc: 'Tap Dance 1' },
   0x5702: { short: 'TD2', desc: 'Tap Dance 2' },
   0x5703: { short: 'TD3', desc: 'Tap Dance 3' },
 
   // AULA F75 Custom Keycodes (QK_USER = 0x7E40)
-  0x7E40: { short: '灯效+', desc: '切换下一个 RGB 灯效' },
-  0x7E41: { short: '灯效-', desc: '切换上一个 RGB 灯效' },
-  0x7E42: { short: '背光+', desc: '键盘背光亮度加' },
-  0x7E43: { short: '背光-', desc: '键盘背光亮度减' },
-  0x7E44: { short: '灯速+', desc: '灯效流动速度加' },
-  0x7E45: { short: '灯速-', desc: '灯效流动速度减' },
-  0x7E46: { short: '换色', desc: '切换单色 / 彩虹' },
-  0x7E47: { short: '灯向', desc: '切换灯效流动方向' },
-  0x7E48: { short: '蓝牙1', desc: '切换蓝牙通道 1（重按配对）' },
-  0x7E49: { short: '蓝牙2', desc: '切换蓝牙通道 2（重按配对）' },
-  0x7E4A: { short: '蓝牙3', desc: '切换蓝牙通道 3（重按配对）' },
-  0x7E4B: { short: '重配对', desc: '重新发起 2.4G / 蓝牙配对' },
-  0x7E4C: { short: '射频灯', desc: '无线射频诊断灯条' },
-  0x7E4D: { short: '防休眠', desc: '自动保活键（部分构建禁用）' },
-  0x7E4E: { short: '查电量', desc: '按住用 1–0 数字行显示电量' },
-  0x7E4F: { short: '锁⌘键', desc: '锁定 / 解锁 Command 键' },
-  0x7E50: { short: 'WASD换', desc: 'WASD 与方向键互换' },
-  0x7E51: { short: 'Win模式', desc: '固件临时切 Win 修饰' },
-  0x7E52: { short: 'And模式', desc: '固件临时切 Android' },
-  0x7E53: { short: 'Mac模式', desc: '固件临时对调 LAlt/LGui' },
-  0x7E54: { short: 'iOS模式', desc: '固件临时切 iOS' },
-  0x7E55: { short: '重置', desc: '长按 2 秒恢复出厂设置' },
-  0x7E56: { short: '状态灯', desc: '开关 Esc/F1 状态灯' },
-  0x7E57: { short: '大写灯', desc: '开关 Caps Lock 指示灯' },
-  0x7E58: { short: '电量灯', desc: '开关充电与低电量灯' },
-  0x7842: { short: '开关灯', desc: '一键关闭 / 开启背光' },
+  0x7E40: { short: '灯效+', desc: '下个灯效' },
+  0x7E41: { short: '灯效-', desc: '上个灯效' },
+  0x7E42: { short: '背光+', desc: '背光亮度加' },
+  0x7E43: { short: '背光-', desc: '背光亮度减' },
+  0x7E44: { short: '灯速+', desc: '灯效速度加' },
+  0x7E45: { short: '灯速-', desc: '灯效速度减' },
+  0x7E46: { short: '换色', desc: '单色 / 彩虹' },
+  0x7E47: { short: '灯向', desc: '流动方向' },
+  0x7E48: { short: '蓝牙1', desc: '蓝牙通道 1' },
+  0x7E49: { short: '蓝牙2', desc: '蓝牙通道 2' },
+  0x7E4A: { short: '蓝牙3', desc: '蓝牙通道 3' },
+  0x7E4B: { short: '重配对', desc: '2.4G / 蓝牙配对' },
+  0x7E4C: { short: '射频灯', desc: '射频状态灯' },
+  0x7E4D: { short: '防休眠', desc: '自动保活' },
+  0x7E4E: { short: '查电量', desc: '1–0 电量灯条' },
+  0x7E4F: { short: '锁⌘键', desc: '锁定 Command' },
+  0x7E50: { short: 'WASD换', desc: 'WASD / 方向互换' },
+  0x7E51: { short: 'Win饰', desc: '固件 Win 修饰' },
+  0x7E52: { short: 'And饰', desc: '固件 Android' },
+  0x7E53: { short: 'Mac饰', desc: '固件 Mac 修饰' },
+  0x7E54: { short: 'iOS饰', desc: '固件 iOS' },
+  0x7E55: { short: '重置', desc: '长按恢复出厂' },
+  0x7E56: { short: '状态灯', desc: 'Esc/F1 状态灯' },
+  0x7E57: { short: '大写灯', desc: 'Caps 指示灯' },
+  0x7E58: { short: '电量灯', desc: '充电指示灯' },
+  0x7842: { short: '开关灯', desc: '开关背光' },
 };
 
 export function decodeKeycode(code) {
   if (BASIC_KEYCODES[code]) {
     return BASIC_KEYCODES[code];
   }
-  // Layer-Tap LT(layer, kc): 0x4000..0x4FFF
   if (code >= 0x4000 && code <= 0x4FFF) {
     const layer = (code >> 8) & 0x0F;
     const tap = code & 0xFF;
     const tapInfo = BASIC_KEYCODES[tap] || { short: `0x${tap.toString(16).toUpperCase()}` };
-    return { short: `LT${layer} ${tapInfo.short}`, desc: `轻按 ${tapInfo.short} · 长按层 ${layer}` };
+    return { short: `LT${layer} ${tapInfo.short}`, desc: `轻按 ${tapInfo.short} / 长按 L${layer}` };
   }
-  // Momentary layer MO(n)
   if (code >= 0x5220 && code <= 0x523F) {
     const n = code & 0x1F;
-    return { short: `MO(${n})`, desc: `按住切入层 ${n}` };
+    return { short: `MO(L${n})`, desc: `按住切层 ${n}` };
   }
-  // Default layer DF(n)
   if (code >= 0x5240 && code <= 0x525F) {
     const n = code & 0x1F;
-    return { short: `DF(${n})`, desc: `设层 ${n} 为默认基础层` };
+    return { short: `DF(L${n})`, desc: `默认层 ${n}` };
   }
-  // Toggle layer TG(n)
   if (code >= 0x5260 && code <= 0x527F) {
     const n = code & 0x1F;
-    return { short: `TG(${n})`, desc: `点按切换层 ${n}` };
+    return { short: `TG(L${n})`, desc: `点按切层 ${n}` };
   }
-  // Tap Dance TD(n)
   if (code >= 0x5700 && code <= 0x57FF) {
     const n = code & 0xFF;
-    return { short: `TD${n}`, desc: `Tap Dance 槽位 ${n}` };
+    return { short: `TD${n}`, desc: `Tap Dance ${n}` };
   }
-  // Modded basic keycode: 0x0100..0x1FFF
   if (code >= 0x0100 && code <= 0x1FFF) {
     const mods = (code >> 8) & 0x1F;
     const base = code & 0xFF;
@@ -303,16 +297,16 @@ export function decodeKeycode(code) {
     if (mods & 0x02) prefix.push('⇧');
     if (mods & 0x04) prefix.push('⌥');
     if (mods & 0x08) prefix.push('⌘');
-    return { short: `${prefix.join('')}${baseInfo.short}`, desc: `组合键 ${prefix.join(' + ')} + ${baseInfo.short}` };
+    return { short: `${prefix.join('')}${baseInfo.short}`, desc: `${prefix.join(' + ')} + ${baseInfo.short}` };
   }
   const hex = `0x${code.toString(16).toUpperCase().padStart(4, '0')}`;
-  return { short: hex, desc: `自定义键码 ${hex}` };
+  return { short: hex, desc: `自定义码 ${hex}` };
 }
 
 export const KEY_CATEGORIES = [
   {
     id: 'mac',
-    label: 'Mac 专属与媒体',
+    label: 'Mac / 媒体',
     codes: [
       0x00BE, 0x00BD, 0x00C1, 0x00B4, 0x082C, 0x7E43, 0x7E42,
       0x00AC, 0x00AE, 0x00AB, 0x00A8, 0x00AA, 0x00A9,
@@ -322,7 +316,7 @@ export const KEY_CATEGORIES = [
   },
   {
     id: 'aula',
-    label: 'F75 硬件控制',
+    label: 'F75 硬件',
     codes: [
       0x7842, 0x7E40, 0x7E41, 0x7E42, 0x7E43, 0x7E44, 0x7E45, 0x7E46, 0x7E47,
       0x7E4E, 0x7E48, 0x7E49, 0x7E4A, 0x7E4B, 0x7E4F, 0x7E50, 0x7E56, 0x7E57, 0x7E58, 0x7E55,
@@ -330,7 +324,7 @@ export const KEY_CATEGORIES = [
   },
   {
     id: 'fnrow',
-    label: 'F1–F19 功能键',
+    label: 'F1–F19',
     codes: [
       0x003A, 0x003B, 0x003C, 0x003D, 0x003E, 0x003F,
       0x0040, 0x0041, 0x0042, 0x0043, 0x0044, 0x0045,
@@ -339,7 +333,7 @@ export const KEY_CATEGORIES = [
   },
   {
     id: 'basic',
-    label: '字母数字与符号',
+    label: '字母与符号',
     codes: [
       0x0029, 0x0035, 0x001E, 0x001F, 0x0020, 0x0021, 0x0022, 0x0023, 0x0024, 0x0025, 0x0026, 0x0027,
       0x002D, 0x002E, 0x002A, 0x002B, 0x0039, 0x0028, 0x002C,
@@ -350,7 +344,7 @@ export const KEY_CATEGORIES = [
   },
   {
     id: 'nav',
-    label: '导航与修饰键',
+    label: '导航与修饰',
     codes: [
       0x0052, 0x0051, 0x0050, 0x004F, 0x004A, 0x004D, 0x004B, 0x004E, 0x004C, 0x0049, 0x0046,
       0x00E0, 0x00E1, 0x00E2, 0x00E3, 0x00E4, 0x00E5, 0x00E6, 0x00E7,
@@ -358,7 +352,7 @@ export const KEY_CATEGORIES = [
   },
   {
     id: 'layers',
-    label: '切层与 Tap Dance',
+    label: '切层 / TD',
     codes: [
       0x0001, 0x0000, 0x5240, 0x5242, 0x5221, 0x5222, 0x5223, 0x41C2, 0x416D,
       0x5700, 0x5701, 0x5702, 0x5703, 0x5704, 0x5705, 0x5706, 0x5707,
@@ -368,34 +362,34 @@ export const KEY_CATEGORIES = [
 
 // Exact 15 AULA F75 VialRGB effects from aula_vialrgb.c
 export const LIGHTING_EFFECTS = [
-  { key: 'solid',    name: '常亮背光',     tag: '静态 · 推荐办公', solidId: 2,  rainbowId: 13 },
-  { key: 'shimmer',  name: '呼吸微光',     tag: '柔和起伏',       solidId: 6,  rainbowId: 26 },
-  { key: 'hwave',    name: '横向波浪',     tag: '全局流动',       solidId: 5,  rainbowId: 14 },
-  { key: 'vwave',    name: '纵向波浪',     tag: '全局流动',       solidId: 4,  rainbowId: 15 },
-  { key: 'radial',   name: '径向扩散',     tag: '中心旋转',       solidId: 12, rainbowId: 17 },
-  { key: 'vrainbow', name: '纵向彩虹',     tag: '条带流光',       solidId: 7,  rainbowId: 16 },
-  { key: 'keywave',  name: '按键波浪',     tag: '行波律动',       solidId: 10, rainbowId: 28 },
-  { key: 'reactive', name: '单键响应',     tag: '按下单键点亮',   solidId: 31, rainbowId: 32 },
-  { key: 'ripple',   name: '单键涟漪',     tag: '按键向外扩散',   solidId: 41, rainbowId: 39 },
-  { key: 'lake',     name: '湖面扩散',     tag: '按键波纹（默认）', solidId: 42, rainbowId: 40 },
-  { key: 'rain',     name: '数字落雨',     tag: '雨滴垂落',       solidId: 30, rainbowId: 24 },
-  { key: 'twinkle',  name: '繁星闪烁',     tag: '随机微闪',       solidId: 43, rainbowId: 25 },
-  { key: 'snake',    name: '贪吃蛇',       tag: '轨迹游走',       solidId: 44, rainbowId: 23 },
-  { key: 'gaming',   name: '游戏区域',     tag: '高亮 WASD',      solidId: 3,  rainbowId: 22 },
-  { key: 'off',      name: '关闭背光',     tag: '最省电',         solidId: 0,  rainbowId: 0 },
+  { key: 'solid',    name: '常亮背光', tag: '静态',     solidId: 2,  rainbowId: 13 },
+  { key: 'shimmer',  name: '呼吸微光', tag: '起伏',     solidId: 6,  rainbowId: 26 },
+  { key: 'hwave',    name: '横向波浪', tag: '水平流动', solidId: 5,  rainbowId: 14 },
+  { key: 'vwave',    name: '纵向波浪', tag: '垂直流动', solidId: 4,  rainbowId: 15 },
+  { key: 'radial',   name: '径向扩散', tag: '中心旋转', solidId: 12, rainbowId: 17 },
+  { key: 'vrainbow', name: '纵向彩虹', tag: '条带流光', solidId: 7,  rainbowId: 16 },
+  { key: 'keywave',  name: '按键波浪', tag: '行波律动', solidId: 10, rainbowId: 28 },
+  { key: 'reactive', name: '单键响应', tag: '触发点亮', solidId: 31, rainbowId: 32 },
+  { key: 'ripple',   name: '单键涟漪', tag: '触发扩散', solidId: 41, rainbowId: 39 },
+  { key: 'lake',     name: '湖面扩散', tag: '触发波纹', solidId: 42, rainbowId: 40 },
+  { key: 'rain',     name: '数字落雨', tag: '雨滴垂落', solidId: 30, rainbowId: 24 },
+  { key: 'twinkle',  name: '繁星闪烁', tag: '随机微闪', solidId: 43, rainbowId: 25 },
+  { key: 'snake',    name: '贪吃蛇',   tag: '轨迹游走', solidId: 44, rainbowId: 23 },
+  { key: 'gaming',   name: '游戏区域', tag: '高亮 WASD', solidId: 3, rainbowId: 22 },
+  { key: 'off',      name: '关闭背光', tag: '节能',     solidId: 0,  rainbowId: 0 },
 ];
 
 export const STOCK_SWATCHES = [
-  { name: '纯白', hue: 0,   sat: 0,   css: '#f5f6f8' },
+  { name: '纯白',   hue: 0,   sat: 0,   css: '#f5f6f8' },
   { name: '暖琥珀', hue: 28,  sat: 220, css: '#f59e0b' },
-  { name: '朱红', hue: 0,   sat: 255, css: '#ef4444' },
+  { name: '朱红',   hue: 0,   sat: 255, css: '#ef4444' },
   { name: '翡翠绿', hue: 85,  sat: 255, css: '#22c55e' },
-  { name: '冰青', hue: 128, sat: 255, css: '#06b6d4' },
-  { name: '钴蓝', hue: 170, sat: 255, css: '#3b82f6' },
-  { name: '洋红', hue: 213, sat: 255, css: '#d946ef' },
+  { name: '冰青',   hue: 128, sat: 255, css: '#06b6d4' },
+  { name: '钴蓝',   hue: 170, sat: 255, css: '#3b82f6' },
+  { name: '洋红',   hue: 213, sat: 255, css: '#d946ef' },
 ];
 
-// Default MacBook Pro preview layout (matches what we flashed & configured on the user's F75)
+// Default MacBook Pro + Windows Dual-OS 4-layer layout
 export function createPreviewKeymap() {
   const layers = Array.from({ length: LAYER_COUNT }, () =>
     Array.from({ length: MATRIX_ROWS }, () => Array(MATRIX_COLS).fill(0x0001))
