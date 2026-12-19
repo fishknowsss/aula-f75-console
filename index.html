@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>AULA F75 控制台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+            <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12.5h.01M10 12.5h.01M14 12.5h.01M18 12.5h.01M8 16h8"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>AULA F75 控制台</h1>
+          <p class="device-meta" id="device-meta">未连接 · 预览模式（插上有线 USB-C 后点击连接）</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost" id="btn-guide" popovertarget="popover-guide" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>快捷键速查</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="btn-reload" disabled title="从键盘板载 Flash 重新读取">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+          <span>重新读取</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="btn-backup" command="show-modal" commandfor="dialog-backup">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>导入 / 导出</span>
+        </button>
+
+        <button type="button" class="btn btn-icon" id="btn-theme" aria-label="切换浅色与深色外观" title="切换外观">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="btn-connect">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v6M8 4v4M16 4v4"/>
+            <rect x="6" y="8" width="12" height="7" rx="2"/>
+            <path d="M12 15v7"/>
+          </svg>
+          <span id="btn-connect-label">连接键盘</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="status-banner" id="status-banner" role="status" aria-live="polite" hidden>
+      <span id="status-banner-text"></span>
+      <button type="button" class="banner-close" id="btn-dismiss-banner" aria-label="关闭提示">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="tabs-bar">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="功能分区">
+        <button type="button" role="tab" id="tab-keymap" aria-selected="true" focusgroupstart>键位与旋钮</button>
+        <button type="button" role="tab" id="tab-lighting" aria-selected="false">灯光工作室</button>
+        <button type="button" role="tab" id="tab-wireless" aria-selected="false">无线与指示灯</button>
+        <button type="button" role="tab" id="tab-advanced" aria-selected="false">Tap Dance 与手感</button>
+      </div>
+      <div class="live-status" id="save-status" aria-live="polite">就绪</div>
+    </div>
+
+    <main class="panels">
+      <!-- Panel 1: Keymap & Encoder -->
+      <section role="tabpanel" id="panel-keymap" aria-labelledby="tab-keymap">
+        <div class="panel-inner">
+          <div class="toolbar-row">
+            <div class="layer-group" role="group" aria-label="键位层级">
+              <div class="segmented" id="layer-switcher">
+                <button type="button" data-layer="0" aria-pressed="true">层 0 · Mac 默认</button>
+                <button type="button" data-layer="1" aria-pressed="false">层 1 · Mac Fn</button>
+                <button type="button" data-layer="2" aria-pressed="false">层 2 · Win 默认</button>
+                <button type="button" data-layer="3" aria-pressed="false">层 3 · Win Fn</button>
+              </div>
+              <span class="layer-hint" id="layer-hint">开机默认与 Fn + E 启用，直接按即可生效</span>
+            </div>
+
+            <div class="preset-group">
+              <button type="button" class="btn btn-subtle" id="preset-mbp-ropt">MacBook Pro（右 Option）</button>
+              <button type="button" class="btn btn-subtle" id="preset-mbp-rcmd">MacBook Pro（右 Command）</button>
+              <button type="button" class="btn btn-subtle" id="preset-dual-os" title="同时写入 Mac（层 0/1）与 Windows（层 2/3）完整双系统键位，Fn+E 切 Mac，Fn+W 切 Win">写入完整双系统</button>
+              <button type="button" class="btn btn-subtle btn-danger-text" id="btn-reset-confirm" command="show-modal" commandfor="dialog-reset">恢复默认</button>
+            </div>
+          </div>
+
+          <!-- Physical AULA F75 80-Key + Encoder Deck -->
+          <div class="keyboard-stage">
+            <div class="keyboard-frame" id="keyboard-frame">
+              <div class="keyboard-led-bar" id="keyboard-led-bar" aria-hidden="true"></div>
+              <div class="keyboard-grid" id="keyboard-grid" aria-label="AULA F75 实体键位图"></div>
+            </div>
+            <div class="stage-footnote">
+              <span class="stage-legend">
+                <span class="legend-item"><i class="swatch-dot is-alpha" aria-hidden="true"></i>常规键</span>
+                <span class="legend-item"><i class="swatch-dot is-mod" aria-hidden="true"></i>修饰 / 导航</span>
+                <span class="legend-item"><i class="swatch-dot is-fn" aria-hidden="true"></i>切层 / 系统切换</span>
+              </span>
+              <span class="live-key-echo" id="live-key-echo">实时按键检测：按下实体键盘任意键可点亮对应键帽</span>
+            </div>
+          </div>
+
+          <!-- Inline Keycode Inspector -->
+          <div class="inspector-section" id="keycode-inspector">
+            <div class="inspector-header">
+              <div class="selected-target">
+                <span class="target-slot" id="selected-slot-label">层 0 · Mac 默认 · Fn右侧</span>
+                <span class="target-current" id="selected-current-label">—</span>
+                <code class="target-hex" id="selected-current-hex">0x0000</code>
+                <div class="quick-slot-actions">
+                  <button type="button" class="btn btn-mini" id="btn-quick-trns" title="设为透明穿透至下层 (0x0001)">穿透 ▽</button>
+                  <button type="button" class="btn btn-mini" id="btn-quick-none" title="禁用此按键 (0x0000)">空键</button>
+                  <button type="button" class="btn btn-mini" id="btn-quick-default" title="恢复当前槽位到默认推荐键码">恢复此键</button>
+                </div>
+              </div>
+
+              <div class="inspector-tools">
+                <div class="mod-composer" aria-label="修饰键组合">
+                  <label class="mod-chip"><input type="checkbox" id="mod-ctl"><span>⌃</span></label>
+                  <label class="mod-chip"><input type="checkbox" id="mod-opt"><span>⌥</span></label>
+                  <label class="mod-chip"><input type="checkbox" id="mod-sft"><span>⇧</span></label>
+                  <label class="mod-chip"><input type="checkbox" id="mod-cmd"><span>⌘</span></label>
+                </div>
+
+                <div class="custom-hex-box">
+                  <input type="text" id="input-custom-hex" class="input-mono" placeholder="0x0000" aria-label="自定义十六进制键码" maxlength="6">
+                  <button type="button" class="btn btn-subtle" id="btn-apply-hex">写入</button>
+                </div>
+
+                <input type="search" id="input-key-search" class="input-search" placeholder="搜索键码（亮度 / 切Win / F12）" aria-label="搜索键码">
+              </div>
+            </div>
+
+            <div class="picker-categories" id="picker-categories" role="group" aria-label="键码分类"></div>
+            <div class="picker-grid" id="picker-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 2: Lighting Studio -->
+      <section role="tabpanel" id="panel-lighting" aria-labelledby="tab-lighting" hidden="until-found">
+        <div class="panel-inner lighting-layout">
+          <div class="lighting-main">
+            <div class="section-head">
+              <div>
+                <h2>板载灯效（15 种）</h2>
+                <p class="section-sub">点击任意灯效立即写入键盘并持久保存。办公推荐「常亮背光」或「呼吸微光」，外出省电可选「关闭背光」。</p>
+              </div>
+              <div class="segmented" id="rgb-color-mode" role="group" aria-label="灯光色彩模式">
+                <button type="button" data-rainbow="0" aria-pressed="true">单色模式</button>
+                <button type="button" data-rainbow="1" aria-pressed="false">流光彩虹</button>
+              </div>
+            </div>
+
+            <div class="lighting-preview-strip" id="lighting-preview-strip" aria-hidden="true">
+              <div class="lighting-preview-fill" id="lighting-preview-fill"></div>
+              <span class="lighting-preview-caption" id="lighting-preview-caption">常亮背光 · 纯白 · 亮度 8/9</span>
+            </div>
+
+            <div class="effect-grid" id="effect-grid"></div>
+          </div>
+
+          <aside class="lighting-controls">
+            <div class="control-block">
+              <div class="control-header">
+                <label for="slider-brightness">背光亮度</label>
+                <output class="num-value" id="val-brightness">9 / 9</output>
+              </div>
+              <input type="range" id="slider-brightness" min="0" max="9" step="1" value="9">
+            </div>
+
+            <div class="control-block">
+              <div class="control-header">
+                <label for="slider-speed">动效速度</label>
+                <output class="num-value" id="val-speed">2 / 4</output>
+              </div>
+              <input type="range" id="slider-speed" min="0" max="4" step="1" value="2">
+            </div>
+
+            <div class="control-block" id="color-picker-block">
+              <div class="control-header">
+                <span>单色色盘</span>
+                <span class="color-swatch-preview" id="color-swatch-preview"></span>
+              </div>
+
+              <div class="preset-swatches" id="preset-swatches" aria-label="原厂预设色"></div>
+
+              <div class="sub-slider">
+                <div class="control-header">
+                  <label for="slider-hue">色相 Hue</label>
+                  <output class="num-value" id="val-hue">0°</output>
+                </div>
+                <input type="range" id="slider-hue" class="hue-slider" min="0" max="255" step="1" value="0">
+              </div>
+
+              <div class="sub-slider">
+                <div class="control-header">
+                  <label for="slider-sat">饱和度 Saturation</label>
+                  <output class="num-value" id="val-sat">0%</output>
+                </div>
+                <input type="range" id="slider-sat" min="0" max="255" step="1" value="0">
+              </div>
+            </div>
+
+            <div class="control-block control-note">
+              <h3>键盘免驱动切灯</h3>
+              <dl class="shortcut-list">
+                <div><dt>Fn + . / ,</dt><dd>下 / 上一个灯效</dd></div>
+                <div><dt>Fn + /</dt><dd>切颜色与彩虹</dd></div>
+                <div><dt>F5 / F6</dt><dd>调背光亮度</dd></div>
+                <div><dt>Fn + - / =</dt><dd>调灯效速度</dd></div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Panel 3: Wireless Sleep & Indicators -->
+      <section role="tabpanel" id="panel-wireless" aria-labelledby="tab-wireless" hidden="until-found">
+        <div class="panel-inner settings-columns">
+          <div class="settings-group">
+            <div>
+              <h2>无线节能与唤醒</h2>
+              <p class="section-sub">控制 2.4G 与蓝牙无线模式下的熄灯、深休眠时机及旋钮行为，直接写入板载。</p>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="opt-lights-idle">无线空闲熄灯</label>
+                <p>无操作超时后自动关闭背光，大幅延长无线续航</p>
+              </div>
+              <select id="opt-lights-idle" class="select-control">
+                <option value="0">永不自动熄灯</option>
+                <option value="1">30 秒后熄灯</option>
+                <option value="2">1 分钟后熄灯</option>
+                <option value="3">5 分钟后熄灯</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="opt-sleep-idle">无线进入休眠</label>
+                <p>空闲超时后关闭无线射频与矩阵扫描，按任意键唤醒</p>
+              </div>
+              <select id="opt-sleep-idle" class="select-control">
+                <option value="0">2 分钟后休眠</option>
+                <option value="1">10 分钟后休眠</option>
+                <option value="2">30 分钟后休眠</option>
+                <option value="3">永不休眠</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="opt-knob-wake">转动旋钮唤醒键盘</label>
+                <p>开启后，休眠状态下直接旋转音量旋钮即可唤醒</p>
+              </div>
+              <label class="toggle-control">
+                <input type="checkbox" id="opt-knob-wake" checked>
+                <span>启用</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div>
+              <h2>机身硬件指示灯</h2>
+              <p class="section-sub">独立控制 Esc / F1 间状态指示灯以及 Caps Lock 专用侧灯。</p>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="opt-ind-status">连接与切模提示灯</label>
+                <p>拨动有线 / 2.4G / 蓝牙开关及配对时的红绿蓝指示</p>
+              </div>
+              <label class="toggle-control">
+                <input type="checkbox" id="opt-ind-status" checked>
+                <span>开启</span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="opt-ind-caps">Caps Lock 大小写指示灯</label>
+                <p>大小写锁定开启时点亮左侧红色专用指示灯</p>
+              </div>
+              <label class="toggle-control">
+                <input type="checkbox" id="opt-ind-caps" checked>
+                <span>开启</span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="opt-ind-charge">充电与低电量提示灯</label>
+                <p>低电量红闪与充电呼吸（按住 Fn + B 可看 1–0 电量灯条）</p>
+              </div>
+              <label class="toggle-control">
+                <input type="checkbox" id="opt-ind-charge" checked>
+                <span>开启</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 4: Tap Dance & QMK Settings -->
+      <section role="tabpanel" id="panel-advanced" aria-labelledby="tab-advanced" hidden="until-found">
+        <div class="panel-inner settings-columns">
+          <div class="settings-group">
+            <div class="section-head compact-head">
+              <div>
+                <h2>Tap Dance（单键多行为复用）</h2>
+                <p class="section-sub">共 8 组板载槽位（TD0–TD7），支持直接下拉选常用键或手动输入 16 进制码。</p>
+              </div>
+              <button type="button" class="btn btn-subtle" id="btn-setup-td0-input">预设 TD0（⌃Space / Fn层）</button>
+            </div>
+
+            <div class="td-selector" id="td-selector" role="group" aria-label="Tap Dance 槽位"></div>
+
+            <div class="td-editor" id="td-editor">
+              <div class="td-field">
+                <label for="td-tap">轻按（On Tap）</label>
+                <div class="td-input-row">
+                  <select class="select-control td-preset-select" data-target="td-tap" aria-label="轻按常用键"></select>
+                  <input type="text" id="td-tap" class="input-mono" placeholder="0x012C" aria-label="轻按十六进制键码">
+                  <span class="td-decoded" id="td-tap-label">—</span>
+                </div>
+              </div>
+              <div class="td-field">
+                <label for="td-hold">长按（On Hold）</label>
+                <div class="td-input-row">
+                  <select class="select-control td-preset-select" data-target="td-hold" aria-label="长按常用键"></select>
+                  <input type="text" id="td-hold" class="input-mono" placeholder="0x5221" aria-label="长按十六进制键码">
+                  <span class="td-decoded" id="td-hold-label">—</span>
+                </div>
+              </div>
+              <div class="td-field">
+                <label for="td-double">双击（Double Tap）</label>
+                <div class="td-input-row">
+                  <select class="select-control td-preset-select" data-target="td-double" aria-label="双击常用键"></select>
+                  <input type="text" id="td-double" class="input-mono" placeholder="0x0000" aria-label="双击十六进制键码">
+                  <span class="td-decoded" id="td-double-label">—</span>
+                </div>
+              </div>
+              <div class="td-field">
+                <label for="td-taphold">轻按再长按</label>
+                <div class="td-input-row">
+                  <select class="select-control td-preset-select" data-target="td-taphold" aria-label="轻按再长按常用键"></select>
+                  <input type="text" id="td-taphold" class="input-mono" placeholder="0x0000" aria-label="轻按再长按十六进制键码">
+                  <span class="td-decoded" id="td-taphold-label">—</span>
+                </div>
+              </div>
+              <div class="td-field">
+                <label for="td-term">判定时长（ms）</label>
+                <div class="td-input-row">
+                  <input type="number" id="td-term" class="input-mono" min="50" max="600" step="10" value="200">
+                  <button type="button" class="btn btn-primary" id="btn-save-td">保存此槽位</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div>
+              <h2>Tap-Hold 切层手感</h2>
+              <p class="section-sub">调节长按 Fn 切层与快速轻按地球仪之间的灵敏度平衡，写入板载 Flash。</p>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="qs-tapping-term">长按判定阈值（Tapping Term）</label>
+                <p>默认 200 ms，越小越快切层，越大越宽松容错</p>
+              </div>
+              <div class="inline-range">
+                <input type="range" id="qs-tapping-term" min="100" max="350" step="10" value="200">
+                <output class="num-value" id="val-tapping-term">200 ms</output>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="qs-quick-tap">快速连击间隔（Quick Tap Term）</label>
+                <p>在该时间内连续双击复用键，优先触发轻按动作</p>
+              </div>
+              <div class="inline-range">
+                <input type="range" id="qs-quick-tap" min="0" max="250" step="10" value="120">
+                <output class="num-value" id="val-quick-tap">120 ms</output>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="qs-hold-other">按其他键立即切层（Hold On Other Key Press）</label>
+                <p>推荐开启：按住 Fn 再按 F 键或方向键时零延迟切入 Fn 层</p>
+              </div>
+              <label class="toggle-control">
+                <input type="checkbox" id="qs-hold-other" checked>
+                <span>开启</span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="qs-permissive">宽容长按判定（Permissive Hold）</label>
+                <p>推荐开启：阈值内快速完成组合键释放时也准确识别为长按</p>
+              </div>
+              <label class="toggle-control">
+                <input type="checkbox" id="qs-permissive" checked>
+                <span>开启</span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="qs-retro">超时回退轻按（Retro Tapping）</label>
+                <p>按住 Fn 超时但未按任何组合键就松开时，仍补发一次轻按</p>
+              </div>
+              <label class="toggle-control">
+                <input type="checkbox" id="qs-retro">
+                <span>开启</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Native Popover: Dual-OS Shortcuts & Firmware Reference -->
+  <div id="popover-guide" popover="auto" class="guide-popover" aria-labelledby="guide-title">
+    <div class="guide-head">
+      <h2 id="guide-title">双系统快捷键与固件说明</h2>
+      <button type="button" class="btn btn-icon btn-mini-icon" popovertarget="popover-guide" popovertargetaction="hide" aria-label="关闭速查">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <dl class="guide-list">
+      <div><dt>Fn + E</dt><dd>切回 MacBook Pro 模式（开机默认，层 0 / 1）</dd></div>
+      <div><dt>Fn + W</dt><dd>切到 Windows 标准模式（独立层 2 / 3）</dd></div>
+      <div><dt>轻按 Fn</dt><dd>Mac 下硬件直发 Apple 原生地球仪键（0x029D）</dd></div>
+      <div><dt>Fn + B</dt><dd>按住用数字行 1–0 实时查看当前无线电量</dd></div>
+      <div><dt>Fn + 1 / 2 / 3</dt><dd>切换蓝牙通道 1–3（再次按当前通道重配对）</dd></div>
+      <div><dt>Fn + `</dt><dd>重新发起 2.4G / 蓝牙无线配对</dd></div>
+      <div><dt>Fn + . / , / /</dt><dd>切换 RGB 灯效与单色 / 彩虹模式</dd></div>
+      <div><dt>Fn + Esc（长按）</dt><dd>恢复板载配置为固件出厂默认</dd></div>
+    </dl>
+    <p class="guide-foot">改键、灯效与休眠设置均在有线 USB-C 模式下写入键盘 Flash，拔线切回 2.4G / 蓝牙后永久生效，无需任何后台软件。</p>
+  </div>
+
+  <!-- Native Modal Dialog: Import / Export Backup -->
+  <dialog id="dialog-backup" closedby="any" aria-labelledby="dialog-backup-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h1 id="dialog-backup-title">导入或导出配置</h1>
+        <form method="dialog">
+          <button type="submit" class="btn btn-icon" value="close" aria-label="关闭窗口">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </form>
+      </div>
+      <p class="dialog-desc">将当前 4 层双系统键位、旋钮、灯效、无线休眠与 Tap Dance 导出为 JSON 文件备份，或选择已有文件一键写回键盘。</p>
+      <div class="dialog-actions-stack">
+        <button type="button" class="btn btn-primary" id="btn-export-json" autofocus>下载当前配置 (.json)</button>
+        <label class="btn btn-subtle file-upload-btn">
+          <span>选择备份文件并写入键盘</span>
+          <input type="file" id="input-import-json" accept=".json,application/json" hidden>
+        </label>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Confirm Reset -->
+  <dialog id="dialog-reset" closedby="any" aria-labelledby="dialog-reset-title">
+    <div class="dialog-body">
+      <h1 id="dialog-reset-title">恢复固件默认键位？</h1>
+      <p class="dialog-desc">此操作会把 4 层键位重置为固件内置默认布局（不会影响本地原厂固件备份，也不影响定制的 0x029D / 0x029F 固件能力）。</p>
+      <form method="dialog" class="dialog-footer">
+        <button type="submit" class="btn btn-subtle" value="cancel" autofocus>取消</button>
+        <button type="submit" class="btn btn-danger" value="confirm">确认重置</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
